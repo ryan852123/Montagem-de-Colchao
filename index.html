@@ -79,7 +79,7 @@ body{background:var(--bg)}
    <div class="row tabs" id="tabs"></div>
    <div class="row" id="chips"></div>
    <div id="stage"></div>
-   <div class="ctl"><button class="btn" id="bx">Ver por dentro</button><button class="btn s" id="bm" style="display:none">Montar</button><button class="btn s" id="bmode">Modo: técnico</button><button class="btn s" id="bc">Recentrar</button><button class="btn s" id="bcot">Cotas: sim</button><button class="btn s" id="bfx">Faixa: sim</button><button class="btn s" id="bppl">Pessoas: sim</button><button class="btn s" id="bscn">Cenário: não</button><label class="btn s" style="cursor:pointer">Logo na faixa<input type="file" id="lg" accept="image/*" hidden></label><input id="rng" type="range" min="0" max="1" step="0.01" value="0" aria-label="Montado até explodido"></div>
+   <div class="ctl"><button class="btn" id="bx">Ver por dentro</button><button class="btn s" id="bm" style="display:none">Montar</button><button class="btn s" id="bmode">Modo: técnico</button><button class="btn s" id="bc">Recentrar</button><button class="btn s" id="bcot">Cotas: sim</button><button class="btn s" id="bfx">Faixa: sim</button><button class="btn s" id="bfix" title="Buchas dos pés (3 por ripa 2) e grampos nas juntas">Fixações: sim</button><button class="btn s" id="bppl">Pessoas: sim</button><button class="btn s" id="bscn">Cenário: não</button><label class="btn s" style="cursor:pointer">Logo na faixa<input type="file" id="lg" accept="image/*" hidden></label><input id="rng" type="range" min="0" max="1" step="0.01" value="0" aria-label="Montado até explodido"></div>
    <p class="hint" id="hint"></p>
   </div>
   <div class="cols"><div class="card" id="pts"></div><div class="card" id="side"></div></div>
@@ -96,7 +96,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const HID=new Set();let selp=null,selB=null;const BPID={};let P,si=0,bi=0,tab='c',ex=0,sel=null,hl=null,vb='0 0 10 10',raf=0;
 const COS=.866,pr=(x,y,z)=>[((x-y)*COS).toFixed(1),((x+y)*.5-z).toFixed(1)];
-const K={tnt:'#34363c',tntw:'#f4f4f2',tampo:'#f6f4ef',art:'#9a9a9a',mola:'#a9aaae',wood:'#c9964f',tec:'#f1f0ec',v:'#f1f0ec',manta:'#f1d8c4',pillow:'#e9dfd0',lat:'#f5f2e8',visco:'#efebcf',felt:'#bdb6a8',eps:'#ededed',D18:'#e6e6e3',D20:'#efd3bd',D23:'#f2b3c8',D26:'#f2a8c0',D28:'#c6da6a',D33:'#8dcba0',D45:'#f0c28a',AG:'#d8d6c4',def:'#cfd2d6'};
+const K={tnt:'#34363c',tntw:'#f4f4f2',tampo:'#f6f4ef',art:'#9a9a9a',mola:'#a9aaae',wood:'#c9964f',tec:'#f1f0ec',v:'#f1f0ec',manta:'#f1d8c4',pillow:'#e9dfd0',lat:'#f5f2e8',visco:'#efebcf',felt:'#bdb6a8',eps:'#ededed',D18:'#e6e6e3',D20:'#efd3bd',D23:'#f2b3c8',D26:'#f2a8c0',D28:'#c6da6a',D33:'#8dcba0',D45:'#f0c28a',AG:'#e6c77c',def:'#cfd2d6'};
 const IC={1:[210,65,58],2:[175,55,45],3:[270,50,60],4:[28,85,58],5:[2,70,56],6:[330,60,62],7:[135,50,48],8:[50,85,50],9:[30,55,50],10:[20,60,52]};
 const hsl=(c,k=0)=>`hsl(${c[0]} ${c[1]}% ${Math.max(5,c[2]+k)}%)`;
 function kind(n){if(/TNT branco/i.test(n))return'tntw';if(/«V»/.test(n))return'v';if(/Feltro/i.test(n))return'felt';if(/Placa de poliestireno/i.test(n))return'eps';if(/TNT/i.test(n))return'tnt';if(/^Espaço/i.test(n))return'void';if(/Articulador/i.test(n))return'art';if(/molas/i.test(n))return'mola';
@@ -139,6 +139,9 @@ function lab(n,c,t,x,y,z){const g=new TH.Group();g.add(pill(t,x,y,z,9));return g
 function fabTex(c,rx,ry,qu){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),b=col(c);g.fillStyle='#'+b.getHexString();g.fillRect(0,0,64,64);
  g.strokeStyle='#'+b.clone().multiplyScalar(.8).getHexString();if(qu){g.lineWidth=1.6;g.beginPath();g.moveTo(32,0);g.lineTo(64,32);g.lineTo(32,64);g.lineTo(0,32);g.closePath();g.stroke()}
  else{g.lineWidth=1;g.globalAlpha=.35;g.beginPath();for(let i=0;i<64;i+=8){g.moveTo(0,i);g.lineTo(64,i);g.moveTo(i,0);g.lineTo(i,64)}g.stroke()}
+ const t=new TH.CanvasTexture(cv);t.wrapS=t.wrapT=TH.RepeatWrapping;t.repeat.set(rx,ry);return t}
+function agTex(rx,ry){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.fillStyle='#e4c27a';g.fillRect(0,0,128,128);let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,C=['#d9486f','#ef8a2a','#4fae5a','#2f9d98','#f5d142','#c9402f','#8fc03a','#7a5bb5'];
+ for(let i=0;i<70;i++){g.fillStyle=C[Math.floor(rnd()*C.length)];g.save();g.translate(rnd()*128,rnd()*128);g.rotate(rnd()*6.28);const a=4+rnd()*8,b=2.5+rnd()*5;g.beginPath();g.ellipse(0,0,a,b,0,0,6.3);g.fill();g.restore()}
  const t=new TH.CanvasTexture(cv);t.wrapS=t.wrapT=TH.RepeatWrapping;t.repeat.set(rx,ry);return t}
 const tex=(m,c,rx,ry,qu)=>{m.material.color.set(0xffffff);m.material.map=fabTex(c,rx,ry,qu);m.material.needsUpdate=true;return m};
 let LOGO=null;
@@ -213,7 +216,7 @@ function buildC(){const L=P._L;if(!L.length)return;const[W,Lg]=P.tamanhos[si].sp
   if(q.k==='mola')springs(q,h,y,gn,i,op,w,l);
   else{const p=part({i,yb:y,gn});
    if(q.k==='void'){const ln=new TH.LineSegments(new TH.EdgesGeometry(new TH.BoxGeometry(w,h,l)),new TH.LineDashedMaterial({color:0x888888,dashSize:4,gapSize:3,transparent:true,opacity:op}));ln.computeLineDistances();ln.position.y=h/2;p.add(ln)}
-   else if(q.k==='wood'&&q.t>=10&&/Madeira Eucalipto|Estrutura rígida/i.test(q.n))core(p,w,l,h,/^VITA/.test(P.nome),op);else{const mt=q.k==='tampo'?Math.max(.1,h-q.tf):0;if(mt)p.add(bx(w,mt,l,0,mt/2,0,K.manta,op));const hf=q.k==='tampo'?q.tf:h,m=bx(w,hf,l,0,mt+hf/2,0,c,op);if(tampo){const tt=tampoTex(c,w,l);if(tt){m.material.color.set(0xffffff);m.material.map=tt;m.material.needsUpdate=true}else tex(m,c,Math.max(1,w/12),Math.max(1,l/12),1)}p.add(m);if(q.k==='v')vstrip(p,w,l,h);if(tampo&&PIN&&above>0){const sw=Math.max(W,mx)+1.6,sl=Math.max(Lg,mz)+1.6,t2=.7;[[sw,t2,0,1],[sw,t2,0,-1],[t2,sl,1,0],[t2,sl,-1,0]].forEach(([a2,b2,sx,sz])=>{const sm=bx(a2,above,b2,sx*(sw/2-t2/2),h-above/2,sz*(sl/2-t2/2),c,op);tex(sm,c,Math.max(1,Math.max(a2,b2)/12),Math.max(1,above/12),1);p.add(sm)})}}}
+   else if(q.k==='wood'&&q.t>=10&&/Madeira Eucalipto|Estrutura rígida/i.test(q.n))core(p,w,l,h,/^VITA/.test(P.nome),op);else{const mt=q.k==='tampo'?Math.max(.1,h-q.tf):0;if(mt)p.add(bx(w,mt,l,0,mt/2,0,K.manta,op));const hf=q.k==='tampo'?q.tf:h,m=bx(w,hf,l,0,mt+hf/2,0,c,op);if(q.k==='AG'){m.material.color.set(0xffffff);m.material.map=agTex(Math.max(1,w/22),Math.max(1,l/22));m.material.needsUpdate=true}if(tampo){const tt=tampoTex(c,w,l);if(tt){m.material.color.set(0xffffff);m.material.map=tt;m.material.needsUpdate=true}else tex(m,c,Math.max(1,w/12),Math.max(1,l/12),1)}p.add(m);if(q.k==='v')vstrip(p,w,l,h);if(tampo&&PIN&&above>0){const sw=Math.max(W,mx)+1.6,sl=Math.max(Lg,mz)+1.6,t2=.7;[[sw,t2,0,1],[sw,t2,0,-1],[t2,sl,1,0],[t2,sl,-1,0]].forEach(([a2,b2,sx,sz])=>{const sm=bx(a2,above,b2,sx*(sw/2-t2/2),h-above/2,sz*(sl/2-t2/2),c,op);tex(sm,c,Math.max(1,Math.max(a2,b2)/12),Math.max(1,above/12),1);p.add(sm)})}}}
   const sp=part({i,yb:y,gn});{const lb=lab(i+1,hex(c,-12),dm.txt,w/2+22,h/2,0);lb.traverse(o=>{if(o.userData.pill)o.userData.pk=i});sp.add(lb)}
   if(q.k!=='void'&&q.k!=='mola'){const tg={cl:i};sp.add(cota([-w/2,h+.4,l/2+6],[w/2,h+.4,l/2+6],0xe5484d,`L ${fm(w)}`,5,0,tg));sp.add(cota([w/2+6,h+.4,-l/2],[w/2+6,h+.4,l/2],0x3b82f6,`C ${fm(l)}`,5,0,tg));sp.add(cota([-w/2-6,0,l/2+6],[-w/2-6,h,l/2+6],0x22a06b,`A ${fm(h)}`,5,0,tg))}
   if(q.k==='v')vy=y+h/2;y+=h;gn++}
@@ -247,12 +250,15 @@ function plyMat(m){const tx=ltex('ply');if(tx){const x=tx.clone();x.userData={};
 function core(par,A,len,H,ply,op){const T=2.5,PL=.4,pb=ply?PL:0,th=Math.max(4,H-2*T-2*pb),pcs=skel(A,len,th,A>110?16:11,{l3:A-12,l4:A-8,l8:len>186?A-8:0,n7:2}),wc=[32,50,56];
  pcs.forEach(q=>{const m=bx(q.w,q.h,q.d,q.x,pb+q.y+q.h/2,q.z,wc,op);m.rotation.z=q.rot;m.rotation.y=q.ry||0;par.add(m)});
  if(ply)[0,pb+th+2*T].forEach(yy=>{const Lm=Math.min(186,len),Lx=len-Lm,m=bx(A,PL,Lm,0,yy+PL/2,-len/2+Lm/2,[30,55,60],op);plyMat(m);par.add(m);if(Lx>.4){const m2=bx(A,PL,Lx,0,yy+PL/2,len/2-Lx/2,[30,60,52],op);plyMat(m2);par.add(m2)}})}
+function fix(pp,it,w,h,d,op){const mt=c=>new TH.MeshLambertMaterial({color:c,transparent:op<1,opacity:op}),L=Math.max(w,d),wd=Math.min(w,d),ax=w>=d;
+ if(it===2)[-.36,0,.36].forEach(k=>{const m=new TH.Mesh(new TH.CylinderGeometry(1.7,1.7,2.4,18),mt(0xE0B020));m.position.set(ax?k*L:0,-.9,ax?0:k*L);pp.add(m)});
+ if([1,2,3,4,8].includes(it))[-1,1].forEach(sd=>[-1,0,1].forEach(j=>{const g=new TH.Mesh(new TH.BoxGeometry(ax?3.2:.7,.5,ax?.7:3.2),mt(0x4A5568));g.position.set(ax?sd*(L/2-.1):j*wd*.28,h+.25,ax?j*wd*.28:sd*(L/2-.1));pp.add(g)}))}
 function buildB(){const B=P.base,v=n=>{const r=B.pecas.find(q=>q.n===n);return r&&r.v[bi]},f=x=>parseFloat(String(x).replace(',','.'));
  const l1=v(1),l3=v(3),l4=v(4),t5=v(5),t6=v(6),t7=v(7),t8=v(8);if(!l1||!l4)return;
  const len=f(l1[0]),A=f(l4[0])+8,th=f(t5?t5[0]:20),T=2.5,PLH=.4,vita=/^VITA/.test(P.nome),pb=vita?PLH:0;GAP=28;
  const pcs=skel(A,len,th,t6?t6[1]:11,{l1:len,l3:l3?f(l3[0]):A-12,l4:f(l4[0]),l8:t8?f(t8[0]):0,n7:t7?t7[1]:2});
  Object.keys(BPID).forEach(k=>delete BPID[k]);let pid=0;const seen={};
- const mk=(it,gn,y,x,z,w,h,d,rot,col,ply,ry)=>{const id=pid++,op=hl&&!hl.includes(it)?.15:1,pp=part({it,pid:id,yb:y,gn},x,z),m=bx(w,h,d,0,h/2,0,col,op);m.rotation.z=rot||0;m.rotation.y=ry||0;if(ply)plyMat(m);pp.add(m);
+ const mk=(it,gn,y,x,z,w,h,d,rot,col,ply,ry)=>{const id=pid++,op=hl&&!hl.includes(it)?.15:1,pp=part({it,pid:id,yb:y,gn},x,z),m=bx(w,h,d,0,h/2,0,col,op);m.rotation.z=rot||0;m.rotation.y=ry||0;if(ply)plyMat(m);pp.add(m);if(FIX&&!ply)fix(pp,it,w,h,d,op);
   if(selB===id)pcot(m,w,h,d,{bp:id});
   const s=sprite(it,hex(IC[it],-8),8);s.position.set(0,h+4,0);pp.add(s);if(BPID[it]===undefined)BPID[it]=id;
   if(!seen[it]){seen[it]=1;const r=B.pecas.find(q=>q.n===it),vv=r&&r.v[bi];
@@ -269,7 +275,7 @@ const render=()=>R&&R.render(S,C);
 function fitCam(){if(!DIM)return;const H=DIM.H,d=Math.max(H*1.6,DIM.l*1.5,DIM.w*2.2);CT.target.set(0,H/2,0);C.position.set(d*.65,H/2+d*.5,d*.85);CT.minDistance=30;CT.maxDistance=d*3;CT.update();render()}
 function rebuild(f){clear();DIM=null;(tab==='b'?buildB:buildC)();layout();if(!DIM)$('#hint').textContent='Este produto não tem camadas ou plano de corte detalhados para este tamanho no manual.';if(f)fitCam();render()}
 function draw(){layout();render()}
-let MODE='t',SZF=0,SHOWF=true;const SZ=[['Todos',0],['Solteiro 88',88],['Solteirão 110',110],['Casal 138',138],['Queen 158',158],['King 193',193]];
+let MODE='t',SZF=0,SHOWF=true,FIX=true;const SZ=[['Todos',0],['Solteiro 88',88],['Solteirão 110',110],['Casal 138',138],['Queen 158',158],['King 193',193]];
 function szf(){$('#szf').innerHTML=SZ.map(([l,v])=>`<button class="chip ${SZF===v?'on':''}" data-z="${v}">${l}</button>`).join('')}
 function setMode(m){MODE=m;$('#bmode').textContent='Modo: '+(m==='s'?'simples':'técnico');$('#ext').style.display=m==='s'?'none':'';$('#bcot').style.display=m==='s'?'none':'';COTAS=m!=='s';$('#bcot').textContent='Cotas: '+(COTAS?'sim':'não');draw()}
 function init(){R=new TH.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));$('#stage').appendChild(R.domElement);
@@ -348,7 +354,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-t
 $('#bx').onclick=e=>{const to=ex<.5?1:0;anim(to);e.currentTarget.textContent=to?'Montar':'Ver por dentro'};$('#bm').onclick=()=>anim(0);$('#rng').oninput=e=>{cancelAnimationFrame(raf);ex=+e.target.value;draw()};
 $('#q').oninput=list;$('#bc').onclick=()=>fitCam();$('#bcot').onclick=e=>{COTAS=!COTAS;e.target.textContent='Cotas: '+(COTAS?'sim':'não');draw()};$('#bppl').onclick=e=>{PPL=!PPL;e.target.textContent='Pessoas: '+(PPL?'sim':'não');rebuild(0)};$('#bscn').onclick=e=>{SCN=!SCN;e.target.textContent='Cenário: '+(SCN?'sim':'não');rebuild(0)};const setLogo=u=>{const im=new Image();im.onload=()=>{LOGO=im;if(P)rebuild(0)};im.src=u};try{const s=localStorage.getItem('logo');if(s)setLogo(s)}catch(e){}
 $('#lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setLogo(r.result);try{localStorage.setItem('logo',r.result)}catch(e){}};r.readAsDataURL(f)};
-const SL=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');init();go(Math.max(0,D.findIndex(p=>SL(p.nome)===decodeURIComponent(location.hash.slice(1)).toUpperCase())));addEventListener('hashchange',()=>{const i=D.findIndex(p=>SL(p.nome)===decodeURIComponent(location.hash.slice(1)).toUpperCase());if(i>=0&&D[i]!==P)go(i)});szf();$('#bld').onclick=enterBuilder;$('#bfx').onclick=e=>{SHOWF=!SHOWF;e.target.textContent='Faixa: '+(SHOWF?'sim':'não');rebuild(0)};$('#bmode').onclick=()=>setMode(MODE==='s'?'t':'s');
+const SL=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');init();go(Math.max(0,D.findIndex(p=>SL(p.nome)===decodeURIComponent(location.hash.slice(1)).toUpperCase())));addEventListener('hashchange',()=>{const i=D.findIndex(p=>SL(p.nome)===decodeURIComponent(location.hash.slice(1)).toUpperCase());if(i>=0&&D[i]!==P)go(i)});szf();$('#bld').onclick=enterBuilder;$('#bfix').onclick=e=>{FIX=!FIX;e.target.textContent='Fixações: '+(FIX?'sim':'não');rebuild(0)};$('#bfx').onclick=e=>{SHOWF=!SHOWF;e.target.textContent='Faixa: '+(SHOWF?'sim':'não');rebuild(0)};$('#bmode').onclick=()=>setMode(MODE==='s'?'t':'s');
 </script>
 <footer style="text-align:center;color:var(--mut);font-size:12px;padding:18px 12px 26px">Feito por <a href="https://ryanjosue.com" style="color:inherit">Ryan Josué</a> · Rodrigues Colchões · SGI</footer></body>
 </html>
