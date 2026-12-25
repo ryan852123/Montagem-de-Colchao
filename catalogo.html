@@ -149,7 +149,7 @@ const G={
   /* fru fru: tira plissada, ondas transversais com franzido */
   const e=Math.abs(Y-.5)*2,wave=Math.sin(X*6.283*3+ (Y>.5?1:0)*1.2);const rib=.5+.5*Math.sin(Y*6.283*9);return sat(.35+.35*wave*(.4+.6*e)+.25*rib*(1-e)+.1*vn(u*200,v*100,200,3))})}
 };
-function addSt(h){for(let y=0;y<N;y++){const v=y/N,on=Math.abs(v-.1)<.028||Math.abs(v-.9)<.028;if(!on)continue;for(let x=0;x<N;x++){const u=x/N,ph=(u*13)%1;if(ph<.62)h[y*N+x]=Math.max(h[y*N+x],.97);else h[y*N+x]*=.7}}return h}
+function addSt(h){for(let y=0;y<N;y++){const v=y/N,on=Math.abs(v-.1)<.034||Math.abs(v-.9)<.034;if(!on)continue;for(let x=0;x<N;x++){const u=x/N,ph=(u*13)%1;if(ph<.62)h[y*N+x]=Math.max(h[y*N+x],.99);else h[y*N+x]*=.45}}return h}
 /* ---------- catálogo ---------- */
 const ST=['Todos','Paralelo','Onda'];
 const CAT=[
@@ -171,10 +171,10 @@ const CAT=[
   {id:'anti',n:'Antiderrapante com bolinhas',cor:'#17171a',cores:['#17171a'],gen:()=>G.dots(),tile:2,ns:2.2,rough:.6,sheen:0,comp:'Poliéster com pontos de PVC',gram:'65 g/m²',toque:'Emborrachado',brilho:'Pontos levemente brilhantes',uso:['Capa do box (cód. 10057)'],obs:'Os pontos de PVC seguram o colchão e evitam que escorregue.'}
  ]},
  {g:'Cadarços (40 mm)',items:[
-  {id:'frufru',n:'Cadarço Fru Fru',cor:'#F1F2F5',cores:['#F1F2F5','#E9D8B4','#34363C','#AFB0B6'],gen:()=>addSt(G.tape('frufru')),tile:2.5,ns:3.2,rough:.75,sheen:.5,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Macio, plissado',brilho:'Acetinado',uso:['Genebra','Dubai','Atenas','Paris','Napoli','Gold Baby','Gold D20','Roma','Berlim'],obs:'Aproximação do visual: confirme com amostra do cadarço.'},
-  {id:'palito',n:'Cadarço Palito',cor:'#5b3a2a',cores:['#5b3a2a','#C8B596'],gen:()=>addSt(G.tape('palito')),tile:2,ns:2.6,rough:.8,sheen:.3,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Texturizado em linhas finas',brilho:'Fosco',uso:['Genebra','Roma Baú','Gold Firme'],obs:'Linhas finas paralelas ("palitos") ao longo da fita.'},
+  {id:'frufru',n:'Cadarço Fru Fru',cor:'#F1F2F5',cores:['#F1F2F5','#E9D8B4','#34363C','#AFB0B6'],gen:()=>addSt(G.tape('frufru')),tile:2.5,ns:1.7,rough:.75,sheen:.5,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Macio, plissado',brilho:'Acetinado',uso:['Genebra','Dubai','Atenas','Paris','Napoli','Gold Baby','Gold D20','Roma','Berlim'],obs:'Aproximação do visual: confirme com amostra do cadarço.'},
+  {id:'palito',n:'Cadarço Palito',cor:'#5b3a2a',cores:['#5b3a2a','#C8B596'],gen:()=>addSt(G.tape('palito')),tile:2,ns:1.5,rough:.8,sheen:.3,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Texturizado em linhas finas',brilho:'Fosco',uso:['Genebra','Roma Baú','Gold Firme'],obs:'Linhas finas paralelas ("palitos") ao longo da fita.'},
   {id:'brilhante',n:'Cadarço Brilhante',cor:'#F4F5F8',cores:['#F4F5F8','#1f2f55','#B22A2E','#34363C'],gen:()=>addSt(G.tape('brilhante')),tile:2,ns:1.2,rough:.35,sheen:0,clear:.4,tape:1,comp:'Poliéster de fio brilhante',gram:'Largura 40 mm',toque:'Liso e sedoso',brilho:'Brilho de cetim, forte',uso:['Capricho','Garantido','Lisboa','Gold D28 Soft','Gold D33 Soft'],obs:'Gire a luz: o fio brilhante cria faixas claras e escuras.'},
-  {id:'colmeia',n:'Cadarço Colmeia',cor:'#a3262e',cores:['#a3262e','#F1F2F5'],gen:()=>addSt(G.tape('colmeia')),tile:2,ns:3,rough:.8,sheen:.4,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Alveolado',brilho:'Fosco',uso:['Gold D45'],obs:'Relevo em favo de abelha.'}
+  {id:'colmeia',n:'Cadarço Colmeia',cor:'#a3262e',cores:['#a3262e','#F1F2F5'],gen:()=>addSt(G.tape('colmeia')),tile:2,ns:1.8,rough:.8,sheen:.4,tape:1,comp:'Poliéster',gram:'Largura 40 mm',toque:'Alveolado',brilho:'Fosco',uso:['Gold D45'],obs:'Relevo em favo de abelha.'}
  ]}
 ];
 /* ---------- cena ---------- */
@@ -233,18 +233,20 @@ const COLW=[['Azul Marinho','#1f2f55'],['Royal','#1f3f9b'],['Vinho','#6e2330'],[
 const colorOf=t=>{let best=null,bi=1e9;for(const[k,h]of COLW){const i=t.search(new RegExp(k,'i'));if(i>=0&&i<bi){bi=i;best=h}}return best};
 const FABK=[['Lino','lino'],['Sleep Plus','sleep'],['Bellagio','bellagio'],['Boucle|Bouclê','boucle'],['Veludo|Veluplus','veludo'],['Lass[êe]','lasse'],['Napa','napa'],['T[ée]cnico','pvc'],['Suede','suede'],['King','king'],['Tela','tela'],['Plano','plano'],['Malha','malha']];
 const fabOf=t=>{for(const[k,id]of FABK)if(new RegExp(k,'i').test(t))return ALL[id];return ALL.malha};
+const TPX={"MADRI": ["malha", "#F3F5F9", 380.0], "DUBAI": ["malha", "#F3F5F9", 380.0], "ATENAS": ["malha", "#F3F5F9", 180.0], "PARIS": ["malha", "#F3F5F9", 180.0], "CAPRICHOSO": ["malha", "#F3F5F9", 180.0], "GARANTIDO": ["malha", "#F3F5F9", 180.0], "LISBOA": ["malha", "#F3F5F9", 180.0], "VIVA AMAZÔNIA": ["malha", "#F3F5F9", 320.0], "NAPOLI": ["malha", "#F3F5F9", 180.0], "PORTO": ["malha", "#B22A2E", 180.0], "VERONA": ["malha", "#F3F5F9", 180.0], "BARCELONA": ["lasse", "#F3F5F9", 216.1], "REMO": ["malha", "#F3F5F9", 180.0], "PAYSANDU": ["lasse", "#F3F5F9", 216.1], "BERLIM": ["malha", "#E6D9BC", 180.0], "ESSEN": ["tela", "#E8CC5A", 65.0], "GOLD BABY D18": ["tela", "#E8CC5A", 65.0], "GOLD BABY PLUS D18": ["malha", "#E6D9BC", 145.65], "GOLD D23": ["plano", "#6e2330", 65.0], "GOLD D26": ["plano", "#8b8d93", 65.0], "GOLD D28": ["plano", "#7a4a2a", 65.0], "GOLD D28 SOFT": ["malha", "#F3F5F9", 180.0], "GOLD D33": ["plano", "#1f3f9b", 65.0], "GOLD D33 SOFT": ["malha", "#F3F5F9", 180.0], "GOLD D45": ["plano", "#C4202B", 65.0], "GOLD FIRME": ["malha", "#E6D9BC", 145.6], "ROMA BAÚ": ["malha", "#F3F5F9", 180.0], "ROMA CAMA AUXILIAR BAÚ": ["malha", "#F3F5F9", 180.0], "VITA PILLOW": ["malha", "#E6D9BC", 180.0], "VITA OURO": ["malha", "#E6D9BC", 180.0], "ROMA PARA CAMA AUXILIAR": ["malha", "#F3F5F9", 180.0], "ROMA CAMA AUXILIAR": ["malha", "#F3F5F9", 180.0], "ROMA": ["malha", "#F3F5F9", 180.0], "MILÃO": ["plano", "#F3F5F9", 65.0], "SUEL": ["plano", "#F3F5F9", 65.0], "SUEL PARA CAMA AUXILIAR": ["plano", "#F3F5F9", 65.0], "SUEL CAMA AUXILIAR": ["plano", "#F3F5F9", 65.0], "ORTO GOLD": ["malha", "#F3F5F9", 180.0]};
 function parseProd(p){const parts=p.f.split(/\s*\/\s*(?=Tecido|Malha|Lass)/i);const tp=parts[0]||'',fx=parts[1]||parts[0]||'';
  const dm=p.d.match(/(\d+)\s*cm/);let H=dm?+dm[1]:20;const gm=(tp.match(/(\d+[,.]?\d*)\s*g\/m/)||[])[1];const gram=gm?parseFloat(gm.replace(',','.')):160;
  const cad=p.c.match(/Fru|Palito|Colmeia/i);const cadId=cad?(/Fru/i.test(cad[0])?'frufru':/Palito/i.test(cad[0])?'palito':'colmeia'):'brilhante';
  const bt=(p.b.match(/Tampo:\s*(Bordado\s*\w+|Liso)/i)||[])[1]||'',bord=/Onda/i.test(bt)?2:/Paralelo/i.test(bt)?1:/Localizado/i.test(bt)?3:0;
  const kind=/Pillow/i.test(p.d)?'pillow':/Euro/i.test(p.d)?'euro':'flat';
+ const X=TPX[p.n];if(X)return{tp:ALL[X[0]],fx:fabOf(fx),ct:X[1],cf:colorOf(fx)||colorOf(tp)||'#E9E6DF',cad:ALL[cadId],cc:colorOf(p.c)||'#F1F2F5',gram:X[2],bord,H,kind,tpTxt:tp.replace(/^Tecido( Faixa)? /,'').split('.')[0],fxTxt:fx.replace(/^Tecido( Faixa)? /,'').split('.')[0],bt};
  return{tp:fabOf(tp),fx:fabOf(fx),ct:colorOf(tp)||'#E9E6DF',cf:colorOf(fx)||colorOf(tp)||'#E9E6DF',cad:ALL[cadId],cc:colorOf(p.c)||'#F1F2F5',gram,bord,H,kind,tpTxt:tp.replace(/^Tecido( Faixa)? /,'').split('.')[0],fxTxt:fx.replace(/^Tecido( Faixa)? /,'').split('.')[0],bt}}
 function rr(W,L,r,n=14){const pts=[],hw=W/2,hl=L/2,cs=[[hw-r,hl-r,0],[-hw+r,hl-r,Math.PI/2],[-hw+r,-hl+r,Math.PI],[hw-r,-hl+r,Math.PI*1.5]];
  cs.forEach(([cx,cz,a0])=>{for(let k=0;k<=n;k++){const a=a0+k/n*Math.PI/2;pts.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}});return pts}
 function ribbon(W,L,H,r,yEdge,top,mat){const pts=rr(W,L,r,10),arc=Math.min(4,r*Math.PI/2),ext=(4-arc)/2,dphi=arc/r,p0=Math.PI/4-dphi/2;
  const pr=[];pr.push({o:r,y:top*(H/2-r-ext)});for(let k=0;k<=10;k++){const ph=p0+k/10*dphi;pr.push({o:Math.cos(ph)*r,y:top*(H/2-r+Math.sin(ph)*r)})}if(ext>.05)pr.push({o:Math.max(0,r-ext),y:top*(H/2)});
  const nP=pts.length,nQ=pr.length,pos=[],uv=[],idx=[];let per=0;const cum=[0];for(let i=1;i<nP;i++){per+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);cum.push(per)}
- for(let i=0;i<nP;i++){const[px,pz,nx,nz]=pts[i];const cx=px-nx*r,cz=pz-nz*r;for(let j=0;j<nQ;j++){const q=pr[j],off=.7,tt=j/(nQ-1),bp=.75*Math.pow(Math.sin(Math.PI*tt),.6),ph2=tt*Math.PI/2,bo=Math.cos(ph2)*bp,by=top*Math.sin(ph2)*bp;pos.push(cx+nx*(q.o+off+bo),q.y+by,cz+nz*(q.o+off+bo));uv.push(cum[i]/4,j/(nQ-1))}}
+ for(let i=0;i<nP;i++){const[px,pz,nx,nz]=pts[i];const cx=px-nx*r,cz=pz-nz*r;for(let j=0;j<nQ;j++){const q=pr[j],off=.12,tt=j/(nQ-1),bp=.75*Math.pow(Math.sin(Math.PI*tt),.6),ph2=tt*Math.PI/2,bo=Math.cos(ph2)*bp,by=top*Math.sin(ph2)*bp;pos.push(cx+nx*(q.o+off+bo),q.y+by,cz+nz*(q.o+off+bo));uv.push(cum[i]/4,j/(nQ-1))}}
  for(let i=0;i<nP;i++){const i2=(i+1)%nP;for(let j=0;j<nQ-1;j++){const a=i*nQ+j,b=i2*nQ+j,c=i2*nQ+j+1,d=i*nQ+j+1;idx.push(a,b,c,a,c,d)}}
  const g=new TH.BufferGeometry();g.setAttribute('position',new TH.Float32BufferAttribute(pos,3));g.setAttribute('uv',new TH.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
  g.setAttribute('color',new TH.BufferAttribute(new Float32Array(pos.length).fill(1),3));const m=new TH.Mesh(g,mat);m.castShadow=true;return m}
@@ -270,7 +272,7 @@ async function applyPhotos(P,p,W,L,H,mats,r,bulge,token,M){const x=p.x||{};const
  if(!ia&&!ib){/* sem foto: borda com o nome bordado */ return out}
  const cropL=(im,f)=>{if(!im||!f)return im;const c=document.createElement('canvas');c.width=Math.round(im.width*(1-f));c.height=im.height;c.getContext('2d').drawImage(im,Math.round(im.width*f),0,c.width,im.height,0,0,c.width,c.height);return c};const vita=/^VITA/.test(p.n);const A=cropL(ia||ib,vita?.16:0),B=cropL(ib||ia,0),ppc=Math.min(10,2048/Math.max(L,W)),bgA=bandAvg(A,.55,.9),bgB=bandAvg(B,.55,.9);
  const sides=[[mats[0],A,L,true,bgA,0],[mats[1],B,L,true,bgB,1],[mats[4],B,W,false,bgB,4],[mats[5],B,W,false,bgB,5]];
- sides.forEach(([m,img,len,ph,bg,fi])=>{const cv=paintSide(img,Math.round(len*ppc),Math.round(H*ppc),ph,bg);if(M)M.sides[fi]=sideField(cv,len,H);const t=ctex(cv,true);m.map=t;m.normalMap=null;m.roughnessMap=null;m.bumpMap=ctex(cv,false);m.bumpScale=1.6;m.roughness=.92;m.color.set(0xffffff);m.needsUpdate=true});
+ sides.forEach(([m,img,len,ph,bg,fi])=>{const cv=paintSide(img,Math.round(len*ppc),Math.round(H*ppc),ph,bg);if(M)M.sides[fi]=sideField(cv,len,H);const t=ctex(cv,true);m.map=t;m.normalMap=null;m.roughnessMap=null;const bc=document.createElement('canvas');bc.width=cv.width;bc.height=cv.height;const bx=bc.getContext('2d');bx.filter='blur('+Math.max(1.2,ppc*.35).toFixed(1)+'px) grayscale(1) contrast(1.15)';bx.drawImage(cv,0,0);m.bumpMap=ctex(bc,false);m.bumpScale=.55;m.roughness=.92;m.color.set(0xffffff);m.needsUpdate=true});
  out.tampo=bandAvg(A,.08,.3);out.seam=P.kind!=='flat'?seamFrac(A):null;return out}
 function nameDecal(name,dark){const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const x=cv.getContext('2d');x.font='bold 150px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=dark?'#f1e7c8':'#3a3a3a';x.fillText(name,512,128,980);const t=new TH.CanvasTexture(cv);t.encoding=TH.sRGBEncoding;return new TH.Mesh(new TH.PlaneGeometry(26,6.5),new TH.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}))}
 function ringBand(W,L,r,y,bulge,mat,hh=3.2){const pts=rr(W,L,r,10),nP=pts.length,pos=[],uv=[],idx=[],NR=6;let per=0;const cum=[0];for(let i=1;i<nP;i++){per+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);cum.push(per)}
@@ -337,11 +339,11 @@ function buildProd(){const p=PRODS[PI],P=parseProd(p),[W,L]=p.t[SI].split('×').
  const x=p.x||{},pk=x.m||x.t||(P.bord===2?'m579':'m16');
  loadIm(pk).then(img=>{if(!img||MT!==M)return;if(P.bord===0)return;M.top=seamTop(img,pk);const ao=M.top.ao;const tex=new TH.CanvasTexture(ao);tex.wrapS=tex.wrapT=TH.RepeatWrapping;tex.flipY=false;mats[2].aoMap=tex;mats[2].aoMapIntensity=1;mats[2].needsUpdate=true;geomUpdate(M)});
  const cm=fabMat(P.cad,P.cc,1,1);cm.side=TH.DoubleSide;M.cm=cm;
- [1,-1].forEach(t=>{const rb=ribbon(W,L,H,r,0,t,cm);rb.position.y=H/2;PM.add(rb)});
+ [1,-1].forEach(t=>{const rb=ribbon(W,L,H,r,0,t,cm);rb.position.y=H/2;PM.add(rb);follow(M,rb)});
  PM.position.y=.2;S.add(PM);
  const tk=++TOKEN;if(!(p.x&&(p.x.a||p.x.b))){const dk=new TH.Color(P.cf).getHSL({}).l<.45,dc=nameDecal(p.n[0]+p.n.slice(1).toLowerCase(),dk);dc.position.set(W/2+bulge+.12,H*.45,0);dc.rotation.y=Math.PI/2;PM.add(dc);M.decal=dc}
- applyPhotos(P,p,W,L,H,mats,r,bulge,tk,M).then(o=>{if(!o||tk!==TOKEN)return;if(o.tampo){const c=new TH.Color(o.tampo);mats[2].map=null;mats[2].color.copy(c);mats[2].needsUpdate=true;bake2(P,mats[2],o.tampo,W,L)}
-  if(o.seam){const y=H*(1-o.seam);PM.add(ringBand(W,L,r,y,bulge,cm,3.4))}geomUpdate(M)});
+ applyPhotos(P,p,W,L,H,mats,r,bulge,tk,M).then(o=>{if(!o||tk!==TOKEN)return;if(TPX[p.n])o.tampo=TPX[p.n][1];if(o.tampo){const c=new TH.Color(o.tampo);mats[2].map=null;mats[2].color.copy(c);mats[2].needsUpdate=true;bake2(P,mats[2],o.tampo,W,L)}
+  if(o.seam){const y=H*(1-o.seam);{const rg=ringBand(W,L,r,y,bulge,cm,3.4);PM.add(rg);follow(M,rg)}}geomUpdate(M)});
  geomUpdate(M,true);
  PRESS.D=0;PRESS.V=0;PRESS.T=0;
  ZMIN=6;ZMAX=Math.max(W,L)*4;CT.minDistance=3;CT.maxDistance=ZMAX*1.2;CT.target.set(0,H*.8,0);C.position.set(W*.9,H*2.2+40,L*1.15);setDist(Math.max(W,L)*1.6);CT.update();
@@ -353,6 +355,17 @@ function buildProd(){const p=PRODS[PI],P=parseProd(p),[W,L]=p.t[SI].split('×').
  <div class="warn">Imagem gerada por computador. Cor e toque devem ser conferidos com a amostra física.</div>`;
  const sz=$('szs');sz.innerHTML=p.t.map((t,i)=>`<button data-i="${i}" class="${i===SI?'on':''}">${t.replace('×',' × ')}</button>`).join('');sz.querySelectorAll('button').forEach(b=>b.onclick=()=>{SI=+b.dataset.i;buildProd()});
  try{history.replaceState(0,'','#p-'+PI)}catch(e){}}
+
+/* cadarço acompanha a superfície (costurado ao colchão ao amassar) */
+function follow(M,mesh){const ps=mesh.geometry.attributes.position,m=ps.count,base=new Float32Array(m*3),ref=[];const off=mesh.position;
+ for(let k=0;k<m;k++){base[k*3]=ps.getX(k)+off.x;base[k*3+1]=ps.getY(k)+off.y;base[k*3+2]=ps.getZ(k)+off.z}
+ const n=M.n;for(let k=0;k<m;k++){const bx=base[k*3],by=base[k*3+1],bz=base[k*3+2];let bd=1e9;const ds=new Float32Array(n);
+  for(let i=0;i<n;i++){const dx=M.rx[i]-bx,dy=M.ry[i]-by,dz=M.rz[i]-bz,d=dx*dx+dy*dy+dz*dz;ds[i]=d;if(d<bd)bd=d}
+  const lim=bd+.6,idx=[];for(let i=0;i<n;i++)if(ds[i]<=lim)idx.push(i);ref.push(idx.length>24?idx.slice(0,24):idx)}
+ mesh.frustumCulled=false;(M.fol=M.fol||[]).push({mesh,base,ref,off:off.clone()})}
+function followUpdate(M){if(!M.fol)return;const pos=M.g.attributes.position;for(const f of M.fol){const ps=f.mesh.geometry.attributes.position;
+  for(let k=0;k<ps.count;k++){const r=f.ref[k];let dx=0,dy=0,dz=0;for(const i of r){dx+=pos.getX(i)-M.rx[i];dy+=pos.getY(i)-M.ry[i];dz+=pos.getZ(i)-M.rz[i]}const c=1/(r.length||1);
+   ps.setXYZ(k,f.base[k*3]+dx*c-f.off.x,f.base[k*3+1]+dy*c-f.off.y,f.base[k*3+2]+dz*c-f.off.z)}ps.needsUpdate=true}}
 /* recalcula posições (bordado + faixa tensionada + amassar) */
 function geomUpdate(M,first){if(!M||MT!==M)return;const g=M.g,pos=g.attributes.position,uvA=g.attributes.uv,col=g.attributes.color,n=M.n,{hw,hl,H,r,crown,amp,ampS,wr,bulge}=M,D=PRESS.D,sg=PRESS.sig,P=M.P;
  const pu=(PRESS.x),pz=(PRESS.z),inv=1/(2*sg*sg),pb=.10*D;
@@ -362,9 +375,9 @@ function geomUpdate(M,first){if(!M||MT!==M)return;const g=M.g,pos=g.attributes.p
   else if(c===2){const f=M.face[i],xf=f<2,pr=M.pr[i],cw=M.cw[i],s=xf?Math.sign(x0):Math.sign(z0),ax=xf?z0:x0;
    let pf=0;const sd=M.sides[f];if(sd){pf=samp(sd.puff,sd.w,sd.h,uvA.getX(i),1-uvA.getY(i))}
    const wv=wr*Math.sin(ax*1.35+pr*3)*pr*(.5+.5*Math.sin(ax*.37))*cw,off=bulge*pr+wv+ampS*pf*Math.pow(pr,.6)*cw+pb*pr;if(xf)X+=s*off;else Z+=s*off}
-  if(c===2){const sd=M.sides[M.face[i]];if(sd){sh=.8+.2*samp(sd.puff,sd.w,sd.h,uvA.getX(i),1-uvA.getY(i))}}pos.setXYZ(i,X,Y,Z);if(c===1||c===2){col.setXYZ(i,sh,sh,sh)}}
+  if(D>.001&&c!==1&&c!==3)Y-=D*Math.exp(-((x0-pu)**2+(z0-pz)**2)*inv)*sm(H*.45,H,M.ry[i]);if(c===2){const sd=M.sides[M.face[i]];if(sd){sh=.8+.2*samp(sd.puff,sd.w,sd.h,uvA.getX(i),1-uvA.getY(i))}}pos.setXYZ(i,X,Y,Z);if(c===1||c===2){col.setXYZ(i,sh,sh,sh)}}
  g.computeVertexNormals();const nm=g.attributes.normal;for(const a of M.groups){let x=0,y=0,z=0;for(const i of a){x+=nm.getX(i);y+=nm.getY(i);z+=nm.getZ(i)}const l=Math.hypot(x,y,z)||1;for(const i of a)nm.setXYZ(i,x/l,y/l,z/l)}
- pos.needsUpdate=nm.needsUpdate=col.needsUpdate=true;if(first){g.computeBoundingSphere();g.boundingSphere.radius+=6}}
+ followUpdate(M);pos.needsUpdate=nm.needsUpdate=col.needsUpdate=true;if(first){g.computeBoundingSphere();g.boundingSphere.radius+=6}}
 /* amassar: mola amortecida */
 function physStep(dt){if(!MT)return;const P_=PRESS,tgt=P_.on?P_.T:0;const k=140,c=7;P_.V+=(k*(tgt-P_.D)-c*P_.V)*Math.min(dt,.04);P_.D+=P_.V*Math.min(dt,.04);
  if(Math.abs(P_.D)>.004||Math.abs(P_.V)>.004||P_.on){geomUpdate(MT);PRESS.act=1;}else if(P_.act){P_.D=0;P_.V=0;geomUpdate(MT);P_.act=0}}
