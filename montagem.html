@@ -90,7 +90,7 @@ details.opts summary{cursor:pointer;font-weight:600;color:var(--mut);padding:6px
 </style>
 </head>
 <body>
-<header style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div>Visualizador de Montagem 3D<small>Colchões e bases box · baseado no Caderno de Estrutura Padrão MN.PRD.02 · rev. 06 · <b>site v31.12.6 · atualizado em 31/12/2026 14:15</b></small></div><a id="tocat" href="catalogo.html" style="margin-left:auto;background:#ffb534;color:#2b1b00;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap">🛏 Ver no catálogo (como fica pronto) →</a></header>
+<header style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div>Visualizador de Montagem 3D<small>Colchões e bases box · baseado no Caderno de Estrutura Padrão MN.PRD.02 · rev. 06 · <b>site v31.12.7 · atualizado em 31/12/2026 14:50</b></small></div><a id="tocat" href="catalogo.html" style="margin-left:auto;background:#ffb534;color:#2b1b00;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap">🛏 Ver no catálogo (como fica pronto) →</a></header>
 <div class="app">
  <aside class="card"><details id="lst" open><summary>Produtos</summary><button class="btn" id="bld" style="width:100%;margin-top:8px">🛠 Monte o seu colchão</button><div class="row" id="szf" style="margin:8px 0 0"></div><input id="q" placeholder="Buscar modelo…" type="search"><div id="pl"></div></details></aside>
  <main>
@@ -318,7 +318,7 @@ function hollowBau(p,Wsz,hh,op){const s=BAU.find(q=>q.tam===+Wsz)||BAU[0],T=2.5,
 function bauKitC(W,dy,hc){dy=dy||0;const s=BAU.find(q=>q.tam===+W)||BAU[0],T=2.5,ht=hc||26,w=s.W,L=s.L,tw=w*s.mod,FQ=FFCX[s.tam],y1=2*T+ht,y2=y1+T;
  for(let m=0;m<s.mod;m++){const o=m*w,cm_=(s.mod>1&&m===1)?1:0;
   if(!SD(s))[o+6.25,o+w-6.25].forEach(xp=>{const hz=-L/2,pa=part({arm:1,am:'z',ax:hz+12.5+FQ[0]/2,ay:dy+T+ht-FQ[1]/2,bx:hz+12.5+FQ[0]/2,by:dy+y1,hx:hz,hs:1,z:xp-tw/2,yb:0,gn:0},0,0);kitMk(pa,1)});
-  else[-1,1].forEach(zz=>{const hx=cm_?tw/2:-tw/2,hs=cm_?-1:1,pa=part({arm:1,ax:hx+hs*w*.4,ay:dy+T+ht-FQ[1]/2,bx:hx+hs*w*.8,by:dy+y2,hx,hs,z:zz*(L/2-9.5),yb:0,gn:0},0,0);kitMk(pa,0)})}}
+  else[-1,1].forEach(zz=>{const hx=cm_?tw/2:-tw/2,hs=cm_?-1:1,pa=part({arm:1,ax:hx+hs*w*.4,ay:dy+T+ht-FQ[1]/2,bx:hx+hs*w*.8,by:dy+y2,hx,hs,z:zz*(L/2-6.9),yb:0,gn:0},0,0);kitMk(pa,0)})}}
 function buildC(){const L=P._L;if(!L.length)return;const AUXS=/CAMA AUXILIAR/.test(P.nome)&&!/PARA/.test(P.nome);if(/^BAÚ (NAPA|SUEDE)/.test(P.nome))L.forEach(q=>{if(q.k==='wood'&&q.t>=30)q.t=31});LIDH={};WPC=[];const STR=L.findIndex(q=>q.k==='wood'&&q.t>=10&&/Madeira Eucalipto|Estrutura rígida/i.test(q.n)),AUX0=L.findIndex(q=>q.k==='void'&&/auxiliar|bicama/i.test(q.n)),AUX=STR>=0&&AUX0>STR?AUX0:-1;const[W,Lg]=P.tamanhos[si].split('×').map(Number);GAP=20;let y=0,gn=0,vy=null,mx=W,mz=Lg,lastH=0;const F=fxi(),PIN=P.builder?BLD.faixa.tipo==='in':/^(CAPRICHOSO|GARANTIDO|LISBOA|NAPOLI|VIVA AMAZÔNIA)$/.test(P.nome),mi=L.findIndex(q=>q.k==='mola');let above=0;if(mi>0)for(let j=0;j<mi;j++)if(!HID.has(j))above+=Math.max(.6,L[j].t);
  for(let i=L.length-1;i>=0;i--){if(HID.has(i)||i===AUX)continue;const q=L[i],h=Math.max(.6,q.t),dm=dims(q),w=dm.w,l=dm.l,tampo=/tampo/i.test(q.n),
    c=tampo?'#f6f4ef':(FOAMC[q.k]&&q.k!=='AG'&&q.k!=='def'?FOAMC[q.k]:(K[q.k]||K.def)),op=sel!==null&&sel!==i?.22:1;mx=Math.max(mx,w+2);mz=Math.max(mz,l+2);
@@ -344,7 +344,7 @@ function buildC(){const L=P._L;if(!L.length)return;const AUXS=/CAMA AUXILIAR/.te
  if(!HID.size&&SHOWF)ring(mx,mz,y,F,gn,FO);
  const gp=part({yb:0,gn:0});gp.add(cota([-mx/2,0,mz/2+16],[mx/2,0,mz/2+16],0xe5484d,`LARGURA ${W} cm`,8,1));gp.add(cota([mx/2+16,0,-mz/2],[mx/2+16,0,mz/2],0x3b82f6,`COMPRIMENTO ${Lg} cm (frente → atrás)`,8,1));gp.add(cota([-mx/2-16,0,mz/2+16],[-mx/2-16,y,mz/2+16],0x22a06b,`ALTURA ${fm(y)} cm`,8,1));
  if(PPL&&!VIEW&&!/^(BAÚ (NAPA|SUEDE)|ROMA BAÚ)/.test(P.nome))people(W,mz,mx,y,(gn-1)*GAP+y+25);if(SCN)room(mx,mz,SCN);
- const BF=/^BAÚ (NAPA|SUEDE)/.test(P.nome);ROOM.position.y=(SHOWBASE&&STR<0&&!P.builder)?-42:(BF?-13:0);if(!SCN)shadow(mx,mz);DIM={H:y+(gn-1)*GAP+y+25,w:W+(PPL&&W>=80?260:0),l:Lg,lo:(SHOWBASE&&STR<0&&!P.builder)?42:(BF?13:0)};if(/^ROMA/.test(P.nome)&&tab==='c')uiC()}
+ const BF=/^BAÚ (NAPA|SUEDE)/.test(P.nome),RAX=ROMAX&&/^ROMA BAÚ/.test(P.nome);ROOM.position.y=(SHOWBASE&&STR<0&&!P.builder)?-42:(BF?-13:(RAX?-5:0));if(!SCN)shadow(mx,mz);DIM={H:y+(gn-1)*GAP+y+25,w:W+(PPL&&W>=80?260:0),l:Lg,lo:(SHOWBASE&&STR<0&&!P.builder)?42:(BF?13:(RAX?5:0))};if(/^ROMA/.test(P.nome)&&tab==='c')uiC()}
 function skel(A,len,th,n6,o){const T=2.5,out=[],add=(it,gn,y,x,z,w,h,d,rot,ry)=>out.push({it,gn,y,x,z,w,h,d,rot:rot||0,ry:ry||0}),L1=o.l1||len,cx=A/2-2.5,rows=[.25,.46,.67];
  [-1,1].forEach(s=>add(2,0,0,s*cx,0,5,T,L1));
  [-1,1].forEach(s=>add(3,0,0,0,s*(len/2-2.5),o.l3,T,5));
@@ -377,7 +377,9 @@ function romaBase(par,Wsz,op){const s=BAU.find(q=>q.tam===+Wsz)||BAU[0],H=13,A=s
   for(let i=1;i<=4;i++)B(T,H,5,xs,0,-L/2+10+(L-20)*i/5);
   B(T,H-T,L,xo,0,0);
   B(5,T,L,-(A/2-2.5),0,0);[-1,1].forEach(sz=>B(A-10,T,5,0,0,sz*(L/2-2.5)));
-  const a=Wsz===88?[78,175]:[102,185],ah=12,fz=1;WPC.push(['Auxiliar','Cama auxiliar (revestida, faixa 18 cm bordada)',a[1],a[0],ah,1],['Auxiliar','Pezinho do auxiliar',3,3,fz,4]);B(a[0],ah-3,a[1],0,fz,0,[40,8,95]);B(a[0]-.6,3,a[1]-.6,0,fz+ah-3,0,[40,10,98]);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>B(3,fz,3,sx*(a[0]/2-4),0,sz*(a[1]/2-4)))}}
+  const FT=5,a=[A-7,L-8],ah=12,fz=4;WPC.push([G,'Pezinho da armação (sob os trilhos de chão)',FT,4,4,6],['Auxiliar','Cama auxiliar (revestida, faixa bordada; derivado do vão)',a[1],a[0],ah,1],['Auxiliar','Pezinho do auxiliar',3,3,fz,4]);
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>B(4,FT,4,sx*(A/2-2.5),-FT,sz*(L/2-2.5)));[-1,1].forEach(sz=>B(4,FT,4,xo,-FT,sz*L/4));
+  B(a[0],ah-3,a[1],0,-FT+fz,0,[40,8,95]);B(a[0]-.6,3,a[1]-.6,0,-FT+fz+ah-3,0,[40,10,98]);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>B(3,fz,3,sx*(a[0]/2-4),-FT,sz*(a[1]/2-4)))}}
 function core(par,A,len,H,ply,op,ax){const T=2.5,PL=.4,pb=ply?PL:0,th=Math.max(4,H-2*T-2*pb),pcs=skel(A,len,th,A>110?16:11,{l3:A-12,l4:A-8,l8:len>186?A-8:0,n7:2}).filter(q=>!(ax||/^ROMA BAÚ/.test(P.nome))||!((q.it===2&&q.gn===0&&!(H<=14&&q.x>0))||q.it===7||(q.it===4&&q.gn===0)||(H<=14&&(q.it===5||q.it===6))||(q.it===6&&Math.abs(q.z)<len/2-4))),wc=[32,50,56];
  if(/^ROMA/.test(P.nome)){const G={};pcs.forEach(q=>{const d=[q.w,q.h,q.d].map(v=>Math.round(v*10)/10).sort((a,b)=>b-a),k=q.it+'|'+d.join('|');G[k]=G[k]||{n:WIT[q.it]||'Peça '+q.it,c:d[0],l:d[1],e:d[2],q:0};G[k].q++});Object.values(G).forEach(g=>WPC.push(['Estrutura',g.n,g.c,g.l,g.e,g.q]));if(ply)WPC.push(['Estrutura','Compensado (topo e base)',len,A,.4,2])}
  const xb=ax?new TH.Box3(new TH.Vector3(-ax.w/2+.3,pb+.3,-(ax.l/2-6)),new TH.Vector3(A/2+1,pb+.3+ax.h+.4,ax.l/2-6)):null;
@@ -469,10 +471,10 @@ function clear(){while(ROOM.children.length){const o=ROOM.children[0];ROOM.remov
  while(G.children.length){const p=G.children[0];G.remove(p);p.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){o.material.map&&!(o.material.map.userData&&o.material.map.userData.shared)&&o.material.map.dispose();o.material.dispose()}})}}
 function kitMk(p,zm){const K={},mk=(k,w,t,c)=>{const m=zm?bx(w,t,1,0,0,0,c,1):bx(1,t,w,0,0,0,c,1);p.add(m);K[k]=m},W_=[215,8,88],S_=[220,5,52],R_=[220,10,16];
  mk('pb',3.5,.6,W_);mk('pt',3.5,.6,W_);mk('l1',1.6,.6,W_);mk('l2',1.6,.6,W_);mk('sb',2.2,2.2,S_);mk('sr',1,1,R_);p.userData.K=K;p.userData.zm=zm}
-const KM={a:10.6,b:17,c:17.8,d:7.7,u0:2.5,al0:-15*Math.PI/180,P:[[-2.5,0],[0,0],[7.7,0],[18,0],[22,0]],TL:28,TE:30};
+const KM={a:12.72,b:20.4,c:21.36,d:9.24,u0:3,al0:0,P:[[-3,0],[0,0],[9.24,0],[21.6,0],[26.4,0]],TL:33.6,TE:36};
 function kT1(al){const ux=Math.cos(al),uy=Math.sin(al);let f0=null,th0=0;for(let k=0;k<=719;k++){const th=k*Math.PI/180/2,tx=KM.a*Math.cos(th),ty=KM.a*Math.sin(th),f=Math.hypot(tx+KM.c*ux-KM.d,ty+KM.c*uy)-KM.b;if(f0!==null&&f0*f<0){let lo=th0,hi=th;for(let i=0;i<30;i++){const m=(lo+hi)/2,fm=Math.hypot(KM.a*Math.cos(m)+KM.c*ux-KM.d,KM.a*Math.sin(m)+KM.c*uy)-KM.b;if(fm*f0<0)hi=m;else lo=m}return[KM.a*Math.cos(lo),KM.a*Math.sin(lo)]}f0=f;th0=th}return null}
 function kMech(D){const al=KM.al0+D,t=kT1(al),c=kT1(KM.al0)||[0,0];if(!t)return null;const cs=Math.cos(-D),sn=Math.sin(-D);return{D,t,c,tr:q=>{const x=q[0]-t[0],y=q[1]-t[1];return[x*cs-y*sn+c[0],x*sn+y*cs+c[1]]}}}
-function kitSet2(p,u){const K=p.userData.K;if(!K)return;p.position.set(0,0,0);p.rotation.set(0,0,0);const M=kMech(OPEN*1.67);if(!M)return;const hs=u.hs,yl=u.by,W_=q=>[u.hx+hs*(q[0]+KM.u0),yl-q[1]],zc=u.z,c0=[Math.cos(KM.al0),Math.sin(KM.al0)],T1=M.c,T2=[T1[0]+KM.c*c0[0],T1[1]+KM.c*c0[1]],Ta=[T1[0]-2.5*c0[0],T1[1]-2.5*c0[1]],T3=[T1[0]+KM.TL*c0[0],T1[1]+KM.TL*c0[1]],Te=[T1[0]+KM.TE*c0[0],T1[1]+KM.TE*c0[1]],P=KM.P.map(M.tr);
+function kitSet2(p,u){const K=p.userData.K;if(!K)return;p.position.set(0,0,0);p.rotation.set(0,0,0);const M=kMech(OPEN*1.67);if(!M)return;const hs=u.hs,yl=u.by,W_=q=>[u.hx+hs*(q[0]+KM.u0),yl-q[1]],zc=u.z,c0=[Math.cos(KM.al0),Math.sin(KM.al0)],T1=M.c,T2=[T1[0]+KM.c*c0[0],T1[1]+KM.c*c0[1]],Ta=[T1[0]-3*c0[0],T1[1]-3*c0[1]],T3=[T1[0]+KM.TL*c0[0],T1[1]+KM.TL*c0[1]],Te=[T1[0]+KM.TE*c0[0],T1[1]+KM.TE*c0[1]],P=KM.P.map(M.tr);
  const bar=(m,A,B,n)=>{const du=B[0]-A[0],dv=B[1]-A[1],len=Math.hypot(du,dv)||.01;m.position.set((A[0]+B[0])/2,(A[1]+B[1])/2,zc+n);m.rotation.set(0,0,Math.atan2(dv,du));m.scale.set(len,1,1)};
  const g=(a,b)=>bar(a,b[0],b[1],b[2]||0);
  bar(K.pb,W_(P[0]),W_(P[4]),0);bar(K.pt,W_(Ta),W_(Te),0);bar(K.l1,W_(P[1]),W_(T1),.9);bar(K.l2,W_(P[2]),W_(T2),-.9);
